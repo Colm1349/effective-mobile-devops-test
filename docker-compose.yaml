@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    container_name: effectmobile-backend
+    expose:
+      - "8080"                     # порт доступен только внутри сети Docker
+    networks:
+      - app-network
+    restart: unless-stopped
+    # healthcheck уже определён в Dockerfile
+
+  nginx:
+    image: nginx:stable-alpine3.23
+    container_name: effectmobile-nginx
+    ports:
+      - "80:80" # точка доступа
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/conf.d/default.conf:ro   # конфиг только для чтения
+    depends_on:
+      - backend
+    networks:
+      - app-network
+    restart: unless-stopped
+
+networks:
+  app-network:
+    driver: bridge

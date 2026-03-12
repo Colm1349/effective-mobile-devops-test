@@ -1,0 +1,6 @@
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache
+.git
+
